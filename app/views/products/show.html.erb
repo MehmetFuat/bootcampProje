@@ -1,0 +1,11 @@
+<div class="product-show">
+  <h1><%= @product.name %></h1>
+  <p class="product-price" style="font-size:1.75rem; margin-bottom:1.5rem;">₺<%= number_with_precision(@product.price, precision: 2, delimiter: ".") %></p>
+  <div class="product-show-actions">
+    <%= link_to "Düzenle", edit_product_path(@product), class: "btn btn-primary" %>
+    <%= button_to "Sil", product_path(@product), method: :delete,
+          data: { turbo_confirm: "Emin misin?" },
+          class: "btn btn-danger" %>
+    <%= link_to "← Geri", products_path, class: "btn btn-secondary" %>
+  </div>
+</div>
